@@ -265,6 +265,33 @@ button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:trans
 .g-help p{font-size:14.5px;opacity:.9;line-height:1.45}
 .g-help .cta{background:var(--sun);color:var(--violet-ink);margin-top:12px;width:100%}
 .loading{padding:60px 20px;text-align:center;color:var(--muted)}
+.live{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:16px;margin-top:16px}
+.live h3{font-family:var(--display);font-size:20px;line-height:1.15}
+.live>p{font-size:14.5px;color:#3b3650;margin-top:4px}
+.sheetmock{margin-top:12px;border:1.5px solid #cfd8cf;border-radius:10px;overflow:hidden;font-size:13px}
+.sheetmock .bar1{background:#1e8e3e;color:#fff;font-weight:700;padding:7px 10px;font-size:12.5px;display:flex;gap:6px;align-items:center}
+.sheetmock table{width:100%;border-collapse:collapse}
+.sheetmock th{background:#f1f3f4;color:#5f6368;font-weight:500;font-size:11.5px;padding:5px;border:1px solid #e0e0e0;text-align:left}
+.sheetmock td{border:1px solid #e0e0e0;padding:0}
+.sheetmock td span{display:block;padding:8px 6px}
+.sheetmock input{width:100%;border:0;padding:8px 6px;font-size:16px;font-weight:700;background:#e8f0fe;outline:2px solid #1a73e8;outline-offset:-2px}
+.arrow{text-align:center;font-size:13px;font-weight:700;color:var(--violet);margin:10px 0 6px}
+.arrow b{display:block;font-size:22px;line-height:1}
+.minicard{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;border-radius:16px;background:#faf7f2;padding:10px;border:1px solid var(--line)}
+.minicard img{width:84px;height:84px;border-radius:12px;display:block}
+.minicard .nm{font-weight:700;font-size:14px}.minicard .pr{font-family:var(--display);font-size:24px;font-weight:800}
+.minicard .pr small{font-size:12px;color:var(--muted);font-weight:500;font-family:var(--body)}
+.minicard .sk{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--ok-soft);color:var(--ok)}
+.minicard .sk.out{background:var(--out-soft);color:var(--out)}
+.flash{animation:flash .6s}
+@keyframes flash{0%{background:#fff3c4}100%{background:transparent}}
+.faq{margin-top:14px}
+.faq details{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:12px 14px;margin-top:8px}
+.faq summary{font-weight:700;font-size:15px;cursor:pointer}
+.faq p{font-size:14.5px;color:#3b3650;margin-top:6px;line-height:1.45}
+.stores{display:flex;gap:8px;margin-top:10px}
+.stores a{flex:1;text-align:center;font-size:13px;font-weight:700;padding:10px;border-radius:12px;background:#f1eef6;color:var(--violet-ink);text-decoration:none}
+
 </style>
 </head>
 <body>
@@ -313,7 +340,7 @@ function parseCSV(t){
   return rows.filter(r => r.some(x => String(x).trim() !== ''));
 }
 const toObjs = rows => { const h = rows[0].map(norm); return rows.slice(1).map(r => Object.fromEntries(h.map((k,i) => [k, (r[i]||'').trim()]))); };
-const sheetURL = (id, tab) => `https://docs.google.com/spreadsheets/d/${encodeURIComponent(id)}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(tab)}`;
+const sheetURL = (id, tab) => `https://docs.google.com/spreadsheets/d/${encodeURIComponent(id)}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(tab)}&_=${Date.now()}`;
 async function getCSV(url){ const r = await fetch(url, {cache:'no-store'}); if (!r.ok) throw new Error('http '+r.status); const t = await r.text(); if (/^\s*</.test(t)) throw new Error('privada'); return parseCSV(t); }
 async function loadStore(id){
   const base = id === 'ejemplo';
@@ -514,6 +541,17 @@ function renderGuide(){
   <div class="g-wrap">
     <div class="g-row" style="margin-top:16px"><a class="cta" href="?h=ejemplo" style="text-decoration:none">Ver un ejemplo</a></div>
 
+    <div class="live" aria-label="Pruébalo: cambia el precio en la hoja">
+      <h3>Cambias tu hoja y tu página cambia sola</h3>
+      <p>Pruébalo aquí: toca el precio o el stock y escribe otro número.</p>
+      <div class="sheetmock"><div class="bar1">▦ Tu hoja de Google · Productos</div>
+        <table><tr><th>nombre</th><th>precio_unidad</th><th>stock_cajas</th></tr>
+        <tr><td><span>Termo 500 ml</span></td><td><input id="mP" value="7.50" inputmode="decimal" aria-label="Precio por unidad"></td><td><input id="mS" value="12" inputmode="numeric" aria-label="Stock en cajas"></td></tr></table></div>
+      <div class="arrow"><b>↓</b>tu página, en segundos</div>
+      <div class="minicard" id="mCard"><img src="ejemplo/img/termo.svg" alt="">
+        <div><div class="nm">Termo de acero 500 ml</div><div class="pr" id="mPr">S/ 7.50 <small>c/u</small></div><div class="sub" id="mCj">Caja (4 doc): S/ 360</div><span class="sk" id="mSk">Hay 12 cajas</span></div></div>
+    </div>
+
     <div class="g-step"><h3><i>1</i>Copia la hoja</h3>
       <p>Es una hoja de Google con dos pestañas: <b>Productos</b> y <b>Tienda</b>. Necesitas una cuenta de Google (la del correo Gmail).</p>
       ${HOJA_EJEMPLO ? `<a class="cta" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/${HOJA_EJEMPLO}/copy" style="text-decoration:none">Copiar la hoja de ejemplo</a>` : `<p class="g-err">La hoja de ejemplo todavía no está publicada.</p>`}
@@ -526,7 +564,7 @@ function renderGuide(){
         <tr><td>categoria</td><td>Juguetes, Hogar…</td></tr><tr><td>foto</td><td>Enlace de la foto (de Google Drive o de internet)</td></tr>
         <tr><td>precio_unidad</td><td>Precio por unidad, ej. 1.87</td></tr><tr><td>piezas_caja</td><td>Cuántas trae la caja</td></tr>
         <tr><td>piezas_media_caja</td><td>Si vendes media caja</td></tr><tr><td>vende_docena</td><td>si / no</td></tr>
-        <tr><td>stock_cajas</td><td>Cuántas cajas hay hoy (0 = agotado)</td></tr><tr><td>descripcion</td><td>Colores, medidas…</td></tr></table>
+        <tr><td>stock_cajas</td><td>Cuántas cajas hay hoy (0 = agotado)</td></tr><tr><td>descripcion</td><td>Colores, medidas…</td></tr><tr><td>oculto</td><td>si = no se muestra</td></tr></table>
       <p style="margin-top:8px">En la pestaña <b>Tienda</b> pon tu nombre, tus números de WhatsApp (separados por coma: los pedidos se reparten entre ellos), tu dirección y tu color.</p>
       <p style="margin-top:8px"><b>Fotos de Drive:</b> sube la foto a Drive, toca «Compartir» → «Cualquier persona con el enlace» y pega ese enlace.</p>
     </div>
@@ -542,7 +580,30 @@ function renderGuide(){
     </div>
 
     <div class="g-step"><h3><i>5</i>Ponlo en tu bio y en tus LIVE</h3>
-      <p>Pega tu enlace en la bio de TikTok, en tu Canal de WhatsApp y en tu estado. Cuando cambies un precio o el stock en la hoja, la página se actualiza sola.</p>
+      <p>Pega tu enlace en la bio de TikTok, en tu Canal de WhatsApp y en tu estado. Guárdalo: es el mismo para siempre.</p>
+    </div>
+
+    <div class="g-step"><h3><i>✓</i>Todos los días: cambiar precios y stock</h3>
+      <p>No tienes que entrar a ninguna página ni volver a pegar nada. Todo se cambia en tu hoja, desde el celular:</p>
+      <ul>
+        <li><b>Instala Google Sheets</b> (una sola vez) y abre tu hoja.</li>
+        <li><b>Cambiar un precio:</b> toca la celda de <b>precio_unidad</b>, escribe el nuevo y toca ✓.</li>
+        <li><b>Se agotó:</b> pon <b>0</b> en <b>stock_cajas</b>. Sale «Agotado» y nadie lo puede pedir.</li>
+        <li><b>Llegó mercadería:</b> cambia el número de <b>stock_cajas</b>.</li>
+        <li><b>Producto nuevo:</b> agrega una fila al final.</li>
+        <li><b>Esconder un producto sin borrarlo:</b> escribe <b>si</b> en la columna <b>oculto</b>.</li>
+      </ul>
+      <p style="margin-top:8px">En segundos tu página ya muestra el cambio. Tu enlace no cambia nunca.</p>
+      <div class="stores"><a href="https://play.google.com/store/apps/details?id=com.google.android.apps.docs.editors.sheets" target="_blank" rel="noopener">Google Sheets para Android</a><a href="https://apps.apple.com/app/google-sheets/id842849113" target="_blank" rel="noopener">Para iPhone</a></div>
+    </div>
+
+    <div class="faq"><h3 style="font-family:var(--display);font-size:20px;margin-top:18px">Preguntas</h3>
+      <details><summary>¿Cuánto tarda en verse un cambio?</summary><p>Unos segundos. Quien abre tu página ve el precio nuevo. Si un cliente ya la tenía abierta, se actualiza cuando vuelve a ella o la recarga.</p></details>
+      <details><summary>¿Tengo que pagar algo?</summary><p>No. La hoja de Google y esta página son gratis.</p></details>
+      <details><summary>¿Mis clientes pueden ver mi hoja?</summary><p>Sí, quien tenga el enlace puede verla, pero no cambiarla. <b>No pongas en esta hoja tus costos ni datos privados.</b> Si los necesitas, tenlos en otra hoja.</p></details>
+      <details><summary>¿Puedo tener varios vendedores?</summary><p>Sí. En la pestaña Tienda pon todos los WhatsApp separados por coma. Los pedidos se reparten entre ellos.</p></details>
+      <details><summary>¿Y si me equivoco en la hoja?</summary><p>Corriges la celda y listo. Lo único que no debes cambiar son los nombres de las columnas (la primera fila) ni de las pestañas Productos y Tienda.</p></details>
+      <details><summary>¿Cómo pongo mis fotos?</summary><p>Súbelas a Google Drive, toca Compartir → «Cualquier persona con el enlace», copia el enlace y pégalo en la columna foto. También sirve cualquier enlace de una imagen de internet.</p></details>
     </div>
 
     <div class="g-help"><h3>¿No tienes tiempo?</h3>
@@ -551,6 +612,14 @@ function renderGuide(){
     </div>
     <p class="foot">Plantilla abierta y gratis (licencia MIT), hecha por <b>Nyro</b>.</p>
   </div>`;
+  const upd = () => {
+    const pr = num($('#mP').value), sk = Math.max(0, Math.round(num($('#mS').value)));
+    const card = $('#mCard'); card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+    $('#mPr').innerHTML = (isNaN(pr) ? 'S/ —' : short(pr)) + ' <small>c/u</small>';
+    $('#mCj').textContent = isNaN(pr) ? '' : 'Caja (4 doc): ' + short(Math.round(pr*48*100)/100);
+    const el = $('#mSk'); if (isNaN(sk) || sk === 0){ el.textContent = 'Agotado'; el.className = 'sk out'; } else { el.textContent = 'Hay ' + sk + (sk === 1 ? ' caja' : ' cajas'); el.className = 'sk'; }
+  };
+  $('#mP').addEventListener('input', upd); $('#mS').addEventListener('input', upd);
   $('#gGo').onclick = async () => {
     const v = $('#gLink').value.trim(), m = v.match(/\/d\/([\w-]{20,})/) || v.match(/^([\w-]{20,})$/), out = $('#gOut');
     if (!m){ out.innerHTML = '<p class="g-err">Ese no parece un enlace de hoja de Google. Cópialo desde el botón «Compartir».</p>'; return; }
@@ -602,6 +671,12 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheets(
     S.cats = ['Todo', ...[...new Set(S.P.map(p => p.cat))]];
     try { cart = JSON.parse(localStorage.getItem(KEY()) || '{}') || {}; } catch(e){ cart = {}; }
     clampCart(); renderCatalog();
+    let last = Date.now();
+    document.addEventListener('visibilitychange', async () => {
+      if (document.visibilityState !== 'visible' || Date.now() - last < 30000 || document.querySelector('.sheet.on')) return;
+      last = Date.now();
+      try { const st2 = await loadStore(HOJA); S.cfg = st2.cfg; S.P = buildProducts(st2.prods); S.cats = ['Todo', ...new Set(S.P.map(p => p.cat))]; clampCart(); renderChips(); renderGrid(); renderBar(); } catch(e){}
+    });
   } catch(e){
     $('#app').innerHTML = `<div class="g-wrap"><div class="g-step" style="margin-top:30px"><h3>No se pudo abrir el catálogo</h3><p>La hoja no está compartida o el enlace cambió. Si eres la tienda, revisa que la hoja diga «Cualquier persona con el enlace: Lector».</p><a class="cta" href="/" style="text-decoration:none">Crear un catálogo</a></div></div>`;
   }
