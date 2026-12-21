@@ -1,0 +1,9 @@
+codigo,nombre,categoria,foto,precio_unidad,piezas_caja,piezas_media_caja,vende_docena,stock_cajas,descripcion
+T-500,Termo de acero 500 ml,Cocina,ejemplo/img/termo.svg,7.50,48,24,si,12,Acero inoxidable. Colores surtidos.
+TP-3,Set de tapers x3,Cocina,ejemplo/img/tapers.svg,5.20,36,18,si,8,Tres tamaños con tapa a presión.
+V-USB,Mini ventilador USB,Novedades,ejemplo/img/ventilador.svg,6.90,48,24,no,15,"Recargable, 3 velocidades."
+TM-1L,Tomatodo de 1 litro,Cocina,ejemplo/img/tomatodo.svg,4.70,50,,si,10,Con marcas de hora y asa.
+OR-30,Organizador plegable de tela,Hogar,ejemplo/img/organizador.svg,6.50,60,30,no,6,30 x 30 cm. Colores surtidos.
+LM-LED,Lámpara LED de escritorio,Hogar,ejemplo/img/lampara.svg,10.50,40,20,no,4,"Recargable, 3 tonos de luz."
+PA-AUT,Paraguas plegable automático,Hogar,ejemplo/img/paraguas.svg,9.00,60,30,si,3,Abre y cierra con botón.
+TZ-350,Taza de cerámica con diseño,Novedades,ejemplo/img/tazas.svg,3.75,72,36,si,0,350 ml. Llega nuevo lote.

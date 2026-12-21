@@ -1,0 +1,11 @@
+# Plantilla abierta de catálogo mayorista (solo archivos estáticos).
+# Versión alojada por Nyro en catalogo.devnyro.com. Para desplegar define CLOUDFLARE_ACCOUNT_ID.
+# Además del Custom Domain hace falta la ruta `catalogo.devnyro.com/*` sin Worker (comodín *.devnyro.com de Nyro Caja).
+name = "catalogo-mayorista"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "catalogo.devnyro.com", custom_domain = true }]
+
+[assets]
+directory = "./public"

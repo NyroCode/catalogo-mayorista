@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catálogo mayorista gratis · plantilla de Nyro</title>
+<meta name="description" content="Plantilla gratis para importadoras y mayoristas: tus productos desde una hoja de Google, precio por caja, media caja o docena, stock y pedidos escritos a tu WhatsApp.">
+<meta property="og:title" content="Tu catálogo mayorista gratis">
+<meta property="og:description" content="Tus productos desde una hoja de Google. El pedido llega escrito a tu WhatsApp.">
+<meta property="og:image" content="https://catalogo.devnyro.com/og.png">
+<meta name="theme-color" content="#2b1470">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b1470'/%3E%3Crect x='16' y='22' width='32' height='26' rx='3' fill='%23ffc533'/%3E%3Cpath d='M16 30h32' stroke='%232b1470' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --violet:#3a1a8a; --violet-deep:#2b1470; --violet-ink:#1a0d45; --violet-soft:#efeafb;
+  --sun:#ffc533; --sun-deep:#f0a800; --teal:#0fa596; --teal-soft:#dff5f1;
+  --paper:#faf7f2; --card:#ffffff; --ink:#1b1730; --muted:#6b667c; --line:#e9e4dc;
+  --ok:#0b8a5a; --ok-soft:#e1f5ec; --low:#b45f00; --low-soft:#fff0d4; --out:#7a7687; --out-soft:#eeedf1;
+  --wa:#1faa59; --wa-deep:#128c48;
+  --r:18px; --shadow:0 1px 2px rgba(27,23,48,.06),0 8px 24px -12px rgba(27,23,48,.18);
+  --display:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:#e8e2f5;line-height:1.4;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--sun-deep);outline-offset:2px;border-radius:8px}
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--paper);position:relative;padding-bottom:110px;box-shadow:0 0 60px rgba(43,20,112,.18)}
+.num{font-variant-numeric:tabular-nums}
+
+/* Franja demo */
+.demo{position:sticky;top:0;z-index:30;background:repeating-linear-gradient(-45deg,var(--sun) 0 14px,#ffd35e 14px 28px);color:var(--violet-ink);font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:8px;padding:7px 12px;line-height:1.2}
+.demo b{background:var(--violet-ink);color:var(--sun);padding:3px 7px;border-radius:6px;font-family:var(--display);letter-spacing:.06em;font-size:11.5px}
+.demo span{flex:1}
+.demo button{background:#fff;border-radius:99px;padding:6px 10px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+
+/* Cabecera */
+.hero{background:radial-gradient(120% 90% at 85% -10%,#6a3fd6 0,transparent 60%),linear-gradient(170deg,var(--violet) 0,var(--violet-deep) 70%);color:#fff;padding:18px 18px 0;position:relative}
+.hero::after{content:"";position:absolute;right:0;top:0;width:150px;height:150px;background:radial-gradient(circle 150px at 100% 0,var(--sun) 0 38%,rgba(255,197,51,.35) 39% 58%,rgba(255,197,51,.12) 59% 78%,transparent 79%)}
+.brand{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.brand .dot{width:38px;height:38px;border-radius:50%;background:var(--sun);display:grid;place-items:center;color:var(--violet-ink);font-family:var(--display);font-weight:800;font-size:15px;box-shadow:0 0 0 4px rgba(255,197,51,.25)}
+.brand small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.brand strong{font-family:var(--display);font-size:19px;font-weight:800;letter-spacing:-.01em}
+.hero h1{font-family:var(--display);font-weight:800;font-size:36px;line-height:1.04;letter-spacing:-.025em;margin:10px 0 0;max-width:13ch;position:relative;z-index:1}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero p{font-size:14.5px;opacity:.9;max-width:30ch;position:relative;z-index:1}
+.today{margin:22px 14px 0;position:relative;z-index:2;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 14px;display:flex;align-items:center;gap:12px}
+.pulse{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(11,138,90,.5);animation:pulse 2s infinite;flex:none}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(11,138,90,0)}100%{box-shadow:0 0 0 0 rgba(11,138,90,0)}}
+.today b{display:block;font-size:14.5px}
+.today small{color:var(--muted);font-size:12.5px}
+.today .addr{margin-left:auto;text-align:right;font-size:11.5px;color:var(--muted);line-height:1.3;white-space:nowrap}
+
+.kicker{position:relative;z-index:1;display:inline-block;margin-top:16px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:5px 10px;border-radius:99px;font-size:12.5px;font-weight:700;max-width:none!important;opacity:1!important}
+.shots{display:flex;justify-content:center;gap:0;margin:18px -6px -92px;position:relative;z-index:2}
+.shots figure{width:34%;margin:0 -4px;transform:rotate(var(--r));background:#fff;padding:5px 5px 0;border-radius:14px;box-shadow:0 14px 28px -10px rgba(10,4,40,.55)}
+.shots figure:nth-child(2){transform:rotate(var(--r)) translateY(-10px);z-index:1}
+.shots img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px}
+.shots figcaption{font-size:11.5px;font-weight:700;color:var(--violet-ink);text-align:center;padding:4px 0 5px}
+.steps{padding:104px 14px 6px}
+.steps ol{list-style:none;padding:0;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow)}
+.steps .ic{flex:none;width:46px;height:46px;border-radius:14px;background:var(--violet-soft);display:grid;place-items:center}
+.steps .ic svg{width:24px;height:24px;fill:none;stroke:var(--violet);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.steps .ic.wa{background:#dff6e8}.steps .ic.wa svg{stroke:var(--wa-deep)}
+.steps b{display:block;font-family:var(--display);font-size:18px;line-height:1.15;letter-spacing:-.01em}
+.steps small{display:block;color:var(--muted);font-size:14px;line-height:1.3;margin-top:2px}
+.cta.try{margin-top:14px;background:var(--sun);color:var(--violet-ink);font-size:17px;height:56px;box-shadow:0 8px 18px -8px rgba(240,168,0,.9)}
+.how p{font-size:15px;line-height:1.45}
+#catalogo{scroll-margin-top:52px}
+
+/* Buscador y filtros */
+.tools{position:sticky;top:33px;z-index:20;background:linear-gradient(var(--paper) 85%,transparent);padding:14px 14px 8px}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:0 12px;height:46px}
+.search:focus-within{border-color:var(--violet)}
+.search input{flex:1;border:0;outline:0;background:none;font-size:16px;min-width:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 14px 4px;margin:0 -14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:99px;background:var(--card);border:1.5px solid var(--line);font-weight:700;font-size:13.5px;color:var(--muted)}
+.chip[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:#fff}
+
+/* Catálogo */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 14px 20px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;position:relative;text-align:left}
+.card.out .pic img{filter:grayscale(1);opacity:.55}
+.pic{aspect-ratio:1/1;position:relative;display:grid;place-items:center;width:100%;overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.eg{position:absolute;right:8px;bottom:8px;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.88);color:var(--muted);padding:3px 6px;border-radius:6px}
+.realp{font-size:10.5px;font-weight:700;color:var(--teal);letter-spacing:.02em}
+.stock{position:absolute;left:8px;top:8px;font-size:11.5px;font-weight:700;padding:4px 8px;border-radius:99px;display:flex;align-items:center;gap:5px;background:var(--ok-soft);color:var(--ok)}
+.stock::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.stock.low{background:var(--low-soft);color:var(--low)}
+.stock.out{background:var(--out-soft);color:var(--out)}
+.flag{position:absolute;left:8px;bottom:8px;background:var(--violet-ink);color:var(--sun);font-size:10.5px;font-weight:700;padding:4px 7px;border-radius:7px;letter-spacing:.04em}
+.info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.name{font-weight:700;font-size:14.5px;line-height:1.2;min-height:2.4em}
+.price{display:flex;align-items:baseline;gap:4px;margin-top:2px}
+.price b{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em}
+.price span{font-size:12px;color:var(--muted);font-weight:500}
+.sub{font-size:11.5px;color:var(--muted);line-height:1.3}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px}
+.min{font-size:11px;font-weight:700;color:var(--violet);background:var(--violet-soft);padding:4px 7px;border-radius:7px;white-space:nowrap}
+.add{width:38px;height:38px;border-radius:12px;background:var(--violet);color:#fff;font-size:22px;font-weight:700;display:grid;place-items:center;flex:none;transition:transform .12s}
+.add:active{transform:scale(.92)}
+.add[disabled]{background:var(--out-soft);color:var(--out);cursor:not-allowed}
+.incart{background:var(--teal);font-size:19px}
+.cardbtn{position:absolute;inset:0;z-index:1}
+.row .add{position:relative;z-index:2}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 10px}
+
+.how{margin:6px 14px 0;background:var(--violet-soft);border-radius:var(--r);padding:16px}
+.how h2{font-family:var(--display);font-size:18px;margin-bottom:10px;color:var(--violet-ink)}
+.how ol{list-style:none;padding:0;display:grid;gap:10px;counter-reset:s}
+.how li{counter-increment:s;display:flex;gap:10px;font-size:13.5px;align-items:flex-start}
+.how li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--violet);color:#fff;display:grid;place-items:center;font-weight:700;font-size:12.5px}
+.foot{padding:22px 18px 10px;font-size:12px;color:var(--muted);text-align:center;line-height:1.5}
+.foot b{color:var(--ink)}
+
+/* Barra del pedido */
+.bar{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(452px,calc(100% - 28px));z-index:40;background:var(--violet-ink);color:#fff;border-radius:20px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 14px 34px -8px rgba(26,13,69,.6);transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
+.bar.on{transform:translate(-50%,0)}
+.bar .count{width:30px;height:30px;border-radius:50%;background:var(--sun);color:var(--violet-ink);font-weight:800;display:grid;place-items:center;font-size:14px;flex:none}
+.bar .t{flex:1;line-height:1.15;text-align:left}
+.bar .t small{display:block;font-size:11.5px;opacity:.75}
+.bar .t b{font-family:var(--display);font-size:19px}
+.bar .go{background:var(--sun);color:var(--violet-ink);font-weight:800;padding:12px 16px;border-radius:14px;font-size:14.5px}
+.bump{animation:bump .35s}
+@keyframes bump{40%{transform:translate(-50%,-6px) scale(1.02)}}
+
+/* Hojas */
+.veil{position:fixed;inset:0;background:rgba(26,13,69,.55);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+.veil.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(480px,100%);max-height:92dvh;background:var(--paper);z-index:60;border-radius:26px 26px 0 0;display:flex;flex-direction:column;transition:transform .32s cubic-bezier(.2,.85,.25,1);visibility:hidden}
+.sheet.on{transform:translate(-50%,0);visibility:visible}
+.grab{width:42px;height:5px;border-radius:9px;background:#d5cfdf;margin:9px auto 2px;flex:none}
+.sh-head{display:flex;align-items:center;justify-content:space-between;padding:8px 16px 10px;flex:none}
+.sh-head h2{font-family:var(--display);font-size:21px;letter-spacing:-.01em}
+.x{width:36px;height:36px;border-radius:50%;background:#ece7f3;font-size:18px;font-weight:700;color:var(--violet-ink);flex:none}
+.sh-body{overflow-y:auto;padding:0 16px 16px;-webkit-overflow-scrolling:touch}
+.sh-foot{flex:none;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+
+/* Detalle */
+.d-pic{border-radius:20px;aspect-ratio:4/3;position:relative;overflow:hidden}
+.d-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.d-name{font-family:var(--display);font-size:24px;line-height:1.08;letter-spacing:-.02em;margin:14px 0 4px}
+.d-desc{color:var(--muted);font-size:14px}
+.units{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.units.one{grid-template-columns:1fr}
+.unit{border:2px solid var(--line);border-radius:16px;padding:12px;text-align:left;background:var(--card)}
+.unit[aria-checked=true]{border-color:var(--violet);background:var(--violet-soft)}
+.unit small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.unit b{font-family:var(--display);font-size:22px;display:block;margin:2px 0}
+.unit i{font-style:normal;font-size:12px;color:var(--teal);font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.fact small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.fact b{font-size:14.5px;display:block;margin-top:3px}
+.fact.ok b{color:var(--ok)}.fact.low b{color:var(--low)}.fact.out b{color:var(--out)}
+.buy{display:flex;gap:12px;align-items:center}
+.step{display:flex;align-items:center;background:#f0ecf6;border-radius:14px;flex:none}
+.step button{width:44px;height:48px;font-size:22px;font-weight:700;color:var(--violet)}
+.step button[disabled]{color:#c4bdd3}
+.step output{min-width:30px;text-align:center;font-weight:800;font-size:17px}
+.step.sm button{width:34px;height:36px;font-size:18px}.step.sm output{min-width:24px;font-size:15px}
+.cta{flex:1;background:var(--violet);color:#fff;font-weight:800;font-size:15.5px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;text-decoration:none;transition:transform .12s}
+.cta:active{transform:scale(.98)}
+.cta[disabled]{background:var(--out-soft);color:var(--out)}
+.cta.wa{background:var(--wa)}
+.cta.ghost{background:#ece7f3;color:var(--violet-ink)}
+
+/* Pedido */
+.line{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line .th{width:54px;height:54px;border-radius:12px;overflow:hidden}
+.line .th img{width:100%;height:100%;object-fit:cover;display:block}
+.line b{font-size:14px;display:block;line-height:1.2}
+.line small{color:var(--muted);font-size:12px}
+.line .r{text-align:right;display:grid;gap:6px;justify-items:end}
+.line .r b{font-family:var(--display);font-size:15.5px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 4px}
+.sum b{font-family:var(--display);font-size:26px;letter-spacing:-.02em;white-space:nowrap;margin-left:12px}
+.sum small{color:var(--muted);display:block;font-size:12px}
+.form{display:grid;gap:10px;margin-top:10px}
+.form label{font-size:12.5px;font-weight:700;display:grid;gap:5px}
+.form input,.form textarea{border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:16px;background:var(--card);width:100%}
+.form input:focus,.form textarea:focus{outline:0;border-color:var(--violet)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:11px 8px;font-size:13.5px;font-weight:700;line-height:1.2}
+.seg button small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.seg button[aria-checked=true]{border-color:var(--violet);background:var(--violet-soft)}
+.sellers{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.sellers h3{font-size:13px;margin-bottom:8px}
+.sellers ul{list-style:none;padding:0;display:grid;gap:6px}
+.sellers li{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:7px 9px;border-radius:10px;color:var(--muted)}
+.sellers li i{width:9px;height:9px;border-radius:50%;background:#d98c1f;flex:none}
+.sellers li span{margin-left:auto;font-size:12px}
+.sellers li.free{background:var(--ok-soft);color:var(--ink);font-weight:700}
+.sellers li.free i{background:var(--ok)}
+.sellers li.free span{color:var(--ok)}
+.note{font-size:12px;color:var(--muted);margin-top:8px;text-align:center;line-height:1.35}
+.note b{color:var(--violet-ink)}
+
+/* Vista previa de WhatsApp */
+.phone{background:#e7ded3;border-radius:18px;padding:14px 12px;background-image:radial-gradient(rgba(0,0,0,.04) 1px,transparent 1px);background-size:14px 14px}
+.wa-head{display:flex;align-items:center;gap:10px;background:#0f6b5c;color:#fff;margin:-14px -12px 12px;padding:10px 12px;border-radius:18px 18px 0 0}
+.wa-head .av{width:34px;height:34px;border-radius:50%;background:var(--sun);color:var(--violet-ink);display:grid;place-items:center;font-weight:800;font-size:13px}
+.wa-head b{font-size:14px;display:block}.wa-head small{font-size:11.5px;opacity:.85}
+.bubble{background:#d9fdd3;border-radius:12px 2px 12px 12px;padding:10px 12px 6px;margin-left:26px;font-size:13.5px;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 1px rgba(0,0,0,.12);line-height:1.38}
+.bubble time{display:block;text-align:right;font-size:10.5px;color:#5b7a66;margin-top:2px}
+.route{display:flex;align-items:center;gap:10px;background:var(--ok-soft);color:var(--ok);font-weight:700;font-size:13.5px;border-radius:14px;padding:11px 12px;margin-bottom:12px}
+.route svg{flex:none}
+
+/* Vista de la tienda */
+.o-intro{background:var(--teal-soft);border-radius:14px;padding:12px;font-size:13.5px;margin-bottom:6px}
+.o-line{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.o-line b{font-size:14px;display:block}
+.o-line small{font-size:12px;color:var(--muted)}
+.o-ctl{display:flex;align-items:center;gap:8px}
+.tog{font-size:12px;font-weight:700;padding:9px 10px;border-radius:10px;background:#f0ecf6;color:var(--violet-ink)}
+.tog[aria-pressed=true]{background:var(--ink);color:#fff}
+
+.toast{position:fixed;left:50%;top:54px;transform:translate(-50%,-30px);opacity:0;background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-size:13.5px;font-weight:700;z-index:80;transition:.25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:900px){
+  body{background:radial-gradient(60% 60% at 20% 10%,#d9cdf7 0,transparent 70%),#ebe6f6}
+  .app{margin:24px auto;border-radius:34px;overflow:clip;min-height:calc(100vh - 48px)}
+  .demo{border-radius:34px 34px 0 0}
+}
+@media (max-width:350px){.hero h1{font-size:30px}.steps b{font-size:16.5px}.price b{font-size:19px}.grid{gap:9px;padding-inline:10px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.d-pic{border-radius:20px;aspect-ratio:4/3;position:relative;overflow:hidden;background:#f1eef6}
+.d-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.line .th{width:54px;height:54px;border-radius:12px;overflow:hidden;background:#f1eef6}
+.line .th img{width:100%;height:100%;object-fit:cover;display:block}
+.code{font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.03em}
+.tot{font-size:11.5px;color:var(--ink);line-height:1.45;margin-top:4px;background:#faf6f2;border-radius:9px;padding:6px 8px}
+.units.three{grid-template-columns:1fr 1fr 1fr}.units.three .unit b{font-size:18px}
+.foot a{color:var(--violet);font-weight:700}
+.nopic{position:absolute;inset:0;display:grid;place-items:center;font-size:42px;color:var(--muted)}
+/* Guía */
+.g-wrap{padding:0 16px 30px}
+.g-step{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:16px;margin-top:14px}
+.g-step h3{font-family:var(--display);font-size:19px;display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.g-step h3 i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:var(--violet);color:#fff;display:grid;place-items:center;font-size:15px}
+.g-step p,.g-step li{font-size:15px;line-height:1.45;color:#3b3650}
+.g-step ul{padding-left:18px;margin-top:6px}
+.g-step .cta{margin-top:12px;width:100%}
+.g-in{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px;font-size:16px;margin-top:10px}
+.g-ok{margin-top:12px;background:var(--ok-soft);border-radius:14px;padding:12px;font-size:14px}
+.g-ok code{display:block;word-break:break-all;font-size:13px;margin:6px 0;font-weight:700;color:var(--ink)}
+.g-err{margin-top:10px;background:#fdeaea;color:#9b1c1c;border-radius:12px;padding:10px;font-size:14px}
+.g-row{display:flex;gap:8px}.g-row .cta{flex:1}
+.g-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+.g-table th,.g-table td{border:1px solid var(--line);padding:5px 6px;text-align:left}
+.g-table th{background:#f6f3ee}
+.g-help{background:var(--violet-ink);color:#fff;border-radius:20px;padding:18px;margin-top:18px}
+.g-help h3{font-family:var(--display);font-size:20px;margin-bottom:6px}
+.g-help p{font-size:14.5px;opacity:.9;line-height:1.45}
+.g-help .cta{background:var(--sun);color:var(--violet-ink);margin-top:12px;width:100%}
+.loading{padding:60px 20px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="app" id="app"><p class="loading">Cargando…</p></div>
+
+<button class="bar" id="bar" type="button" aria-label="Ver pedido">
+  <span class="count num" id="barCount">0</span>
+  <span class="t"><small id="barSmall">en su pedido</small><b class="num" id="barTotal">S/ 0.00</b></span>
+  <span class="go">Ver pedido →</span>
+</button>
+<div class="veil" id="veil"></div>
+<section class="sheet" id="sheetDetail" role="dialog" aria-modal="true" aria-label="Detalle del producto"></section>
+<section class="sheet" id="sheetCart" role="dialog" aria-modal="true" aria-label="Su pedido"></section>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/*
+  Catálogo mayorista — plantilla abierta de Nyro (licencia MIT).
+  Lee los productos de una hoja de Google compartida («Cualquier persona con el enlace: lector»).
+  Pestañas: «Productos» y «Tienda». Ver README.md y GUIA.md.
+*/
+const NYRO_WA = '51978349180';               // WhatsApp de Nyro (solo en la guía)
+const HOJA_EJEMPLO = '1tSxYdvaVrNHJZSLuy88AF8l3fThfyhyExP2_HND0RUE';                      // id de la hoja de ejemplo para el botón «Copiar» (se llena al publicar)
+const HOJA_FIJA = '';                         // si usas tu propia copia de esta página, pega aquí el id de tu hoja
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money = n => 'S/ ' + n.toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const short = n => 'S/ ' + (Number.isInteger(n) ? n.toLocaleString('es-PE') : n.toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2}));
+const norm = s => String(s||'').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+const num = v => { let s = String(v ?? '').trim().replace(/[^\d.,-]/g,''); if (!s) return NaN; if (s.includes(',') && !s.includes('.')) s = s.replace(',','.'); else s = s.replace(/,/g,''); return parseFloat(s); };
+const params = new URLSearchParams(location.search);
+const HOJA = (params.get('h') || HOJA_FIJA || '').trim();
+
+/* ---------- CSV ---------- */
+function parseCSV(t){
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < t.length; i++){
+    const c = t[i];
+    if (q){ if (c === '"'){ if (t[i+1] === '"'){ f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ','){ row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r'){ if (c === '\r' && t[i+1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += c;
+  }
+  if (f !== '' || row.length){ row.push(f); rows.push(row); }
+  return rows.filter(r => r.some(x => String(x).trim() !== ''));
+}
+const toObjs = rows => { const h = rows[0].map(norm); return rows.slice(1).map(r => Object.fromEntries(h.map((k,i) => [k, (r[i]||'').trim()]))); };
+const sheetURL = (id, tab) => `https://docs.google.com/spreadsheets/d/${encodeURIComponent(id)}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tab)}`;
+async function getCSV(url){ const r = await fetch(url, {cache:'no-store'}); if (!r.ok) throw new Error('http '+r.status); const t = await r.text(); if (/^\s*</.test(t)) throw new Error('privada'); return parseCSV(t); }
+async function loadStore(id){
+  const base = id === 'ejemplo';
+  const [p, t] = await Promise.all([
+    getCSV(base ? 'ejemplo/productos.csv' : sheetURL(id,'Productos')),
+    getCSV(base ? 'ejemplo/tienda.csv' : sheetURL(id,'Tienda')).catch(() => [['dato','valor']])
+  ]);
+  const cfg = {}; toObjs(t).forEach(r => { const k = norm(r.dato || Object.values(r)[0]); if (k) cfg[k] = r.valor ?? Object.values(r)[1]; });
+  return {cfg, prods: toObjs(p)};
+}
+function photo(u){
+  u = String(u||'').trim(); if (!u) return '';
+  const m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
+  if (m) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w800`;
+  return u;
+}
+
+/* ---------- Catálogo ---------- */
+let S = {cfg:{}, P:[], cats:[]};
+let cart = {}, filter = {cat:'Todo', q:''}, detail = null, cartStep = 'edit';
+let order = {nombre:'', dni:'', cel:'', ciudad:'', agencia:'Shalom', entrega:'envio', nota:''};
+const KEY = () => 'catalogo-cart-' + HOJA;
+const save = () => { try { localStorage.setItem(KEY(), JSON.stringify(cart)); } catch(e){} };
+
+function buildProducts(rows){
+  return rows.map((r,i) => {
+    const cu = num(r.precio_unidad ?? r.precio);
+    const caja = Math.round(num(r.piezas_caja ?? r.unidades_caja));
+    const media = Math.round(num(r.piezas_media_caja ?? r.unidades_media_caja));
+    const doc = /^s[iíy]/i.test(r.vende_docena || '');
+    const sc = num(r.stock_cajas ?? r.stock);
+    const oculto = /^s[iíy]/i.test(r.oculto || '');
+    const units = [];
+    if (caja > 0) units.push({k:'caja', n:caja, label:'Caja'});
+    if (media > 0) units.push({k:'media', n:media, label:'Media caja'});
+    if (doc) units.push({k:'docena', n:12, label:'Docena'});
+    if (!units.length) units.push({k:'unidad', n:1, label:'Unidad'});
+    return {id:'p'+i+'-'+norm(r.codigo||r.nombre).slice(0,20), cod:r.codigo||'', name:r.nombre||'Producto', cat:r.categoria||'Otros', img:photo(r.foto), cu, units,
+            desc:r.descripcion||'', stock: isNaN(sc) ? null : Math.max(0,sc) * (caja > 0 ? caja : 1), oculto};
+  }).filter(p => p.name && !isNaN(p.cu) && !p.oculto);
+}
+const unitOf = (p,k) => p.units.find(u => u.k === k);
+const priceOf = (p,k) => Math.round(p.cu * unitOf(p,k).n * 100) / 100;
+const plural = (k,n) => ({caja:['caja','cajas'], media:['media caja','medias cajas'], docena:['docena','docenas'], unidad:['unidad','unidades']})[k][n === 1 ? 0 : 1];
+const cant = n => n % 12 === 0 && n >= 24 ? (n/12)+' doc' : n+' und';
+const usedBy = (p, except) => Object.entries(cart).reduce((s,[k,q]) => { const [id,u] = k.split(':'); return id === p.id && k !== except ? s + q*unitOf(p,u).n : s; }, 0);
+const maxQty = (p,k) => p.stock == null ? 999 : Math.floor((p.stock - usedBy(p, p.id+':'+k)) / unitOf(p,k).n);
+const byId = id => S.P.find(p => p.id === id);
+function stockLabel(p){
+  if (p.stock == null) return null;
+  const c = p.units[0].k === 'caja' ? Math.floor(p.stock / p.units[0].n) : p.stock;
+  const w = p.units[0].k === 'caja' ? (c === 1 ? 'caja' : 'cajas') : 'und';
+  if (c <= 0) return {cls:'out', txt:'Agotado'};
+  return c <= 3 ? {cls:'low', txt:`Quedan ${c} ${w}`} : {cls:'', txt:`Hay ${c} ${w}`};
+}
+function clampCart(){ for (const k of Object.keys(cart)){ const [id,u] = k.split(':'), p = byId(id); if (!p || !unitOf(p,u) || maxQty(p,u) < 1) delete cart[k]; else cart[k] = Math.max(1, Math.min(cart[k], maxQty(p,u))); } save(); }
+const lines = () => Object.entries(cart).map(([k,q]) => { const [id,u] = k.split(':'), p = byId(id); return {k,p,u,q,sub:q*priceOf(p,u)}; });
+const total = () => lines().reduce((s,l) => s + l.sub, 0);
+
+function renderCatalog(){
+  const c = S.cfg, color = /^#[0-9a-f]{6}$/i.test(c.color||'') ? c.color : '';
+  if (color){ document.documentElement.style.setProperty('--violet', color); document.documentElement.style.setProperty('--violet-deep', color); }
+  document.title = (c.nombre || 'Catálogo') + ' · Catálogo mayorista';
+  const ini = (c.nombre || 'C').trim().split(/\s+/).map(w => w[0]).join('').slice(0,2).toUpperCase();
+  $('#app').innerHTML = `
+  <header class="hero" style="padding-bottom:44px">
+    <div class="brand">${c.logo ? `<img src="${esc(photo(c.logo))}" alt="" style="width:42px;height:42px;border-radius:50%;object-fit:cover;background:#fff">` : `<div class="dot" aria-hidden="true">${esc(ini)}</div>`}
+      <div><small>${esc(c.lema || 'Venta por mayor')}</small><strong>${esc(c.nombre || 'Mi tienda')}</strong></div></div>
+    <h1 style="margin-top:18px">Catálogo <em>mayorista</em></h1>
+    <p>${esc(c.envios || 'Elija, arme su pedido y envíelo por WhatsApp.')}</p>
+  </header>
+  <div class="today" style="margin-top:-28px">
+    <i class="pulse" aria-hidden="true"></i>
+    <div><b>Stock de hoy</b><small id="todayTxt"></small></div>
+    ${c.direccion ? `<div class="addr" style="max-width:48%;white-space:normal">${esc(c.direccion)}</div>` : ''}
+  </div>
+  <div class="tools" style="top:0">
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b667c" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Buscar producto o código" autocomplete="off" aria-label="Buscar producto"></label>
+    <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+  </div>
+  <main class="grid" id="grid" aria-live="polite"></main>
+  <footer class="foot">${HOJA === 'ejemplo' ? '<b>Esto es un ejemplo</b> con productos inventados. El pedido abre WhatsApp hacia Nyro.<br>' : ''}
+    Hecho gratis con la <a href="/">plantilla de catálogo de Nyro</a>.</footer>`;
+  const d = new Date(), f = d.toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long'});
+  $('#todayTxt').textContent = f.charAt(0).toUpperCase() + f.slice(1);
+  renderChips(); renderGrid(); renderBar();
+}
+function renderChips(){ $('#chips').innerHTML = S.cats.map(c => `<button class="chip" type="button" aria-pressed="${filter.cat===c}" data-cat="${esc(c)}">${esc(c)}</button>`).join(''); }
+function imgTag(p){ return p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : `<span class="nopic">📦</span>`; }
+function renderGrid(){
+  const q = norm(filter.q);
+  const list = S.P.filter(p => (filter.cat === 'Todo' || p.cat === filter.cat) && (!q || norm(p.name+' '+p.cod+' '+p.cat).includes(q)));
+  $('#grid').innerHTML = list.length ? list.map(p => {
+    const st = stockLabel(p), out = st && st.cls === 'out', inC = Object.keys(cart).some(k => k.startsWith(p.id+':'));
+    const tot = p.units.filter(u => u.k !== 'unidad').map(u => `${u.label} (${cant(u.n)}): <b>${short(priceOf(p,u.k))}</b>`).join('<br>');
+    return `<article class="card ${out?'out':''}">
+      <button class="cardbtn" type="button" data-open="${p.id}" aria-label="Ver ${esc(p.name)}"></button>
+      <div class="pic" style="background:#f1eef6">${imgTag(p)}${st ? `<span class="stock ${st.cls}">${st.txt}</span>` : ''}</div>
+      <div class="info">${p.cod ? `<div class="code">Cód. ${esc(p.cod)}</div>` : ''}<div class="name">${esc(p.name)}</div>
+        <div class="price"><b class="num">${short(p.cu)}</b><span>c/u</span></div>
+        ${tot ? `<div class="tot num">${tot}</div>` : ''}
+        <div class="row"><span class="min">${esc(p.units.map(u => u.label).join(' · '))}</span>
+          ${inC ? `<button class="add incart" type="button" data-open="${p.id}" aria-label="En su pedido">✓</button>` : `<button class="add" type="button" data-quick="${p.id}" ${out?'disabled':''} aria-label="Agregar ${esc(p.name)}">+</button>`}</div>
+      </div></article>`;
+  }).join('') : `<p class="empty">No encontramos productos${filter.q ? ` con “${esc(filter.q)}”` : ''}.</p>`;
+}
+function renderBar(bump){
+  const L = lines(), bar = $('#bar');
+  $('#barCount').textContent = L.length;
+  $('#barSmall').textContent = L.length === 1 ? 'producto en su pedido' : 'productos en su pedido';
+  $('#barTotal').textContent = money(total());
+  bar.classList.toggle('on', L.length > 0 && !document.querySelector('.sheet.on'));
+  if (bump){ bar.classList.remove('bump'); void bar.offsetWidth; bar.classList.add('bump'); }
+}
+function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1700); }
+let lastFocus = null;
+function openSheet(id){ lastFocus = document.activeElement; document.querySelectorAll('.sheet.on').forEach(s => s.classList.remove('on')); $('#'+id).classList.add('on'); $('#veil').classList.add('on'); document.body.style.overflow = 'hidden'; renderBar(); const x = $('#'+id+' .x'); if (x) setTimeout(() => x.focus({preventScroll:true}), 60); }
+function closeSheets(){ document.querySelectorAll('.sheet.on').forEach(s => s.classList.remove('on')); $('#veil').classList.remove('on'); document.body.style.overflow = ''; if ($('#grid')) renderGrid(); renderBar(); if (lastFocus && lastFocus.isConnected) lastFocus.focus({preventScroll:true}); }
+const head = t => `<div class="grab"></div><div class="sh-head"><h2>${t}</h2><button class="x" type="button" data-close aria-label="Cerrar">✕</button></div>`;
+function openDetail(id){ const p = byId(id); const u = p.units.find(x => cart[id+':'+x.k]) || p.units[0]; detail = {id, unit:u.k, qty: cart[id+':'+u.k] || 1}; renderDetail(); openSheet('sheetDetail'); }
+function renderDetail(){
+  const p = byId(detail.id), u = unitOf(p, detail.unit), max = maxQty(p,u.k), out = max < 1, key = p.id+':'+u.k, has = cart[key];
+  if (!out) detail.qty = Math.max(1, Math.min(detail.qty, max));
+  const st = stockLabel(p);
+  $('#sheetDetail').innerHTML = head('Detalle') + `<div class="sh-body">
+    <div class="d-pic">${imgTag(p)}</div>
+    ${p.cod ? `<p class="code" style="margin-top:12px">Código ${esc(p.cod)}</p>` : ''}<h3 class="d-name" style="margin-top:4px">${esc(p.name)}</h3>${p.desc ? `<p class="d-desc">${esc(p.desc)}</p>` : ''}
+    <div class="units ${p.units.length===1?'one':p.units.length===3?'three':''}" role="radiogroup" aria-label="Cómo lo lleva">
+      ${p.units.map(x => `<button class="unit" type="button" role="radio" aria-checked="${x.k===u.k}" data-unit="${x.k}"><small>${x.label} · ${cant(x.n)}</small><b class="num">${short(priceOf(p,x.k))}</b><i class="num">${short(p.cu)} c/u</i></button>`).join('')}
+    </div>
+    <div class="facts">
+      <div class="fact"><small>Trae</small><b class="num">${cant(u.n)}</b></div>
+      <div class="fact ${out?'out':(st&&st.cls)||'ok'}"><small>Stock</small><b class="num">${out ? 'Agotado' : (st ? st.txt.replace(/^(Hay|Quedan) /,'') : 'Consultar')}</b></div>
+      <div class="fact"><small>Precio c/u</small><b class="num">${short(p.cu)}</b></div>
+    </div></div>
+    <div class="sh-foot"><div class="buy">
+      <div class="step"><button type="button" data-dq="-1" ${out||detail.qty<=1?'disabled':''} aria-label="Menos">−</button><output class="num">${out?0:detail.qty}</output><button type="button" data-dq="1" ${out||detail.qty>=max?'disabled':''} aria-label="Más">+</button></div>
+      <button class="cta" type="button" data-addcart ${out?'disabled':''}>${out ? 'Agotado' : (has?'Actualizar':'Agregar')+' · '+money(detail.qty*priceOf(p,u.k))}</button>
+    </div>${has ? `<p class="note"><button type="button" data-remove="${key}" style="text-decoration:underline;color:var(--muted)">Quitar del pedido</button></p>` : ''}</div>`;
+}
+function phones(){ return String(S.cfg.whatsapp || '').split(/[,;\/\s]+/).map(x => x.replace(/\D/g,'')).filter(x => x.length >= 9).map(x => x.length === 9 ? '51'+x : x); }
+let pickedPhone = null;
+function pickPhone(){ const L = phones(); if (!L.length) return null; if (!pickedPhone || !L.includes(pickedPhone)) pickedPhone = L[Math.floor(Math.random()*L.length)]; return pickedPhone; }
+function buildMessage(){
+  const L = lines(), d = new Date(), z = n => String(n).padStart(2,'0');
+  const ent = order.entrega === 'recojo' ? 'Recojo en tienda' : 'Envío a provincia por ' + order.agencia;
+  return [
+    `*PEDIDO · ${S.cfg.nombre || 'Catálogo'}*`,
+    `N.º ${z(d.getDate())}${z(d.getMonth()+1)}-${z(d.getHours())}${z(d.getMinutes())}`, ``,
+    ...L.map(l => `• ${l.q} ${plural(l.u,l.q)} (${cant(unitOf(l.p,l.u).n)})${l.p.cod ? ' · Cód. '+l.p.cod : ''} · ${l.p.name} · ${money(l.sub)}`), ``,
+    `*Total: ${money(total())}*`, ``,
+    `*Datos para el envío*`,
+    `Nombre: ${order.nombre.trim() || '—'}`,
+    order.dni.trim() ? `DNI o RUC: ${order.dni.trim()}` : null,
+    order.cel.trim() ? `Celular: ${order.cel.trim()}` : null,
+    `Entrega: ${ent}`,
+    order.entrega === 'envio' && order.ciudad.trim() ? `Destino: ${order.ciudad.trim()}` : null,
+    order.nota.trim() ? `Nota: ${order.nota.trim()}` : null
+  ].filter(x => x !== null).join('\n');
+}
+function renderCart(){
+  const L = lines(), el = $('#sheetCart');
+  if (!L.length){ el.innerHTML = head('Su pedido') + `<div class="sh-body"><p class="empty">Todavía no agregó productos.</p></div><div class="sh-foot"><button class="cta ghost" type="button" data-close style="width:100%">Seguir viendo</button></div>`; return; }
+  if (cartStep === 'send'){
+    const msg = buildMessage(), ph = pickPhone() || (HOJA === 'ejemplo' ? NYRO_WA : null);
+    const html = esc(msg).replace(/\*(.+?)\*/g,'<b>$1</b>');
+    el.innerHTML = head('Así llega el pedido') + `<div class="sh-body"><div class="phone"><div class="wa-head"><div class="av">✓</div><div><b>${esc(S.cfg.nombre || 'Tienda')}</b><small>WhatsApp de pedidos</small></div></div><div class="bubble">${html}</div></div>
+      <p class="note">${ph ? 'Al tocar el botón se abre WhatsApp con este mensaje. Solo tiene que enviarlo.' : '<b>La tienda todavía no puso su WhatsApp en la hoja.</b>'}</p></div>
+      <div class="sh-foot">${ph ? `<a class="cta wa" target="_blank" rel="noopener" id="waLink" href="https://wa.me/${ph}?text=${encodeURIComponent(msg)}">Enviar pedido por WhatsApp</a>` : ''}
+      <p class="note"><button type="button" data-step="edit" style="text-decoration:underline;color:var(--muted)">← Volver a editar</button></p></div>`;
+    return;
+  }
+  el.innerHTML = head('Su pedido') + `<div class="sh-body">
+    ${L.map(l => `<div class="line"><div class="th">${imgTag(l.p)}</div><div><b>${esc(l.p.name)}</b><small class="num">${esc(unitOf(l.p,l.u).label)} (${cant(unitOf(l.p,l.u).n)}) · ${short(l.p.cu)} c/u</small></div>
+      <div class="r"><b class="num">${money(l.sub)}</b><div class="step sm"><button type="button" data-cq="-1" data-k="${l.k}" aria-label="Menos">${l.q<=1?'🗑':'−'}</button><output class="num">${l.q}</output><button type="button" data-cq="1" data-k="${l.k}" ${l.q>=maxQty(l.p,l.u)?'disabled':''} aria-label="Más">+</button></div></div></div>`).join('')}
+    <div class="sum"><div>Total<small>No incluye envío.</small></div><b class="num">${money(total())}</b></div>
+    <div class="form">
+      <label>Nombre o negocio<input id="fNombre" value="${esc(order.nombre)}" autocomplete="off" maxlength="60"></label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>DNI o RUC<input id="fDni" value="${esc(order.dni)}" inputmode="numeric" placeholder="Para la guía" maxlength="11"></label><label>Celular<input id="fCel" value="${esc(order.cel)}" inputmode="tel" maxlength="12"></label></div>
+      <div><div style="font-size:12.5px;font-weight:700;margin-bottom:5px">¿Cómo lo recibe?</div>
+        <div class="seg" role="radiogroup"><button type="button" role="radio" aria-checked="${order.entrega==='envio'}" data-ent="envio">Envío a provincia<small>Por agencia</small></button><button type="button" role="radio" aria-checked="${order.entrega==='recojo'}" data-ent="recojo">Recojo en tienda<small>${esc((S.cfg.direccion||'').split(',')[0])}</small></button></div></div>
+      ${order.entrega==='envio' ? `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Ciudad<input id="fCiudad" value="${esc(order.ciudad)}" maxlength="40"></label><label>Agencia<select id="fAgencia" style="border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:16px;background:var(--card)">${['Shalom','Marvisur','Olva','Otra'].map(a => `<option ${order.agencia===a?'selected':''}>${a}</option>`).join('')}</select></label></div>` : ''}
+      <label>Nota (opcional)<input id="fNota" value="${esc(order.nota)}" maxlength="120" placeholder="Ej.: colores surtidos"></label>
+    </div></div>
+    <div class="sh-foot"><button class="cta wa" type="button" data-step="send" style="width:100%">Armar pedido para WhatsApp →</button><p class="note">Verá el mensaje antes de enviarlo.</p></div>`;
+}
+
+/* ---------- Guía (sin hoja) ---------- */
+function renderGuide(){
+  document.title = 'Catálogo mayorista gratis · plantilla de Nyro';
+  $('#app').innerHTML = `
+  <header class="hero" style="padding-bottom:28px">
+    <div class="brand"><div class="dot" aria-hidden="true">N</div><div><small>Plantilla gratis de Nyro</small><strong>Catálogo mayorista</strong></div></div>
+    <h1 style="max-width:14ch">Que tus clientes vean el precio <em>sin preguntar</em></h1>
+    <p style="max-width:34ch">Tus productos con foto, precio por caja, media caja o docena y stock. El pedido llega escrito a tu WhatsApp. Gratis, desde una hoja de Google.</p>
+  </header>
+  <div class="g-wrap">
+    <div class="g-row" style="margin-top:16px"><a class="cta" href="?h=ejemplo" style="text-decoration:none">Ver un ejemplo</a></div>
+
+    <div class="g-step"><h3><i>1</i>Copia la hoja</h3>
+      <p>Es una hoja de Google con dos pestañas: <b>Productos</b> y <b>Tienda</b>. Necesitas una cuenta de Google (la del correo Gmail).</p>
+      ${HOJA_EJEMPLO ? `<a class="cta" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/${HOJA_EJEMPLO}/copy" style="text-decoration:none">Copiar la hoja de ejemplo</a>` : `<p class="g-err">La hoja de ejemplo todavía no está publicada.</p>`}
+    </div>
+
+    <div class="g-step"><h3><i>2</i>Pon tus productos</h3>
+      <p>Una fila por producto. Solo son obligatorios el nombre y el precio por unidad.</p>
+      <table class="g-table"><tr><th>Columna</th><th>Qué va</th></tr>
+        <tr><td>codigo</td><td>Tu código (opcional)</td></tr><tr><td>nombre</td><td>Nombre del producto</td></tr>
+        <tr><td>categoria</td><td>Juguetes, Hogar…</td></tr><tr><td>foto</td><td>Enlace de la foto (de Google Drive o de internet)</td></tr>
+        <tr><td>precio_unidad</td><td>Precio por unidad, ej. 1.87</td></tr><tr><td>piezas_caja</td><td>Cuántas trae la caja</td></tr>
+        <tr><td>piezas_media_caja</td><td>Si vendes media caja</td></tr><tr><td>vende_docena</td><td>si / no</td></tr>
+        <tr><td>stock_cajas</td><td>Cuántas cajas hay hoy (0 = agotado)</td></tr><tr><td>descripcion</td><td>Colores, medidas…</td></tr></table>
+      <p style="margin-top:8px">En la pestaña <b>Tienda</b> pon tu nombre, tus números de WhatsApp (separados por coma: los pedidos se reparten entre ellos), tu dirección y tu color.</p>
+      <p style="margin-top:8px"><b>Fotos de Drive:</b> sube la foto a Drive, toca «Compartir» → «Cualquier persona con el enlace» y pega ese enlace.</p>
+    </div>
+
+    <div class="g-step"><h3><i>3</i>Compártela</h3>
+      <p>En la hoja toca <b>Compartir</b> → Acceso general → <b>Cualquier persona con el enlace</b> → <b>Lector</b>. Así la página puede leerla. Nadie puede cambiarla sin tu permiso.</p>
+    </div>
+
+    <div class="g-step"><h3><i>4</i>Pega el enlace de tu hoja</h3>
+      <input class="g-in" id="gLink" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off" inputmode="url">
+      <button class="cta" type="button" id="gGo">Crear mi catálogo</button>
+      <div id="gOut"></div>
+    </div>
+
+    <div class="g-step"><h3><i>5</i>Ponlo en tu bio y en tus LIVE</h3>
+      <p>Pega tu enlace en la bio de TikTok, en tu Canal de WhatsApp y en tu estado. Cuando cambies un precio o el stock en la hoja, la página se actualiza sola.</p>
+    </div>
+
+    <div class="g-help"><h3>¿No tienes tiempo?</h3>
+      <p>Te lo dejamos listo con tus productos: S/ 295, una sola vez. Si quieres que además lo mantengamos: S/ 49 al mes, o S/ 119 al mes con productos nuevos y mejoras.</p>
+      <a class="cta" target="_blank" rel="noopener" href="https://wa.me/${NYRO_WA}?text=${encodeURIComponent('Hola, quiero que me armen mi catálogo mayorista.')}">Escribir a Nyro</a>
+    </div>
+    <p class="foot">Plantilla abierta y gratis (licencia MIT), hecha por <b>Nyro</b>.</p>
+  </div>`;
+  $('#gGo').onclick = async () => {
+    const v = $('#gLink').value.trim(), m = v.match(/\/d\/([\w-]{20,})/) || v.match(/^([\w-]{20,})$/), out = $('#gOut');
+    if (!m){ out.innerHTML = '<p class="g-err">Ese no parece un enlace de hoja de Google. Cópialo desde el botón «Compartir».</p>'; return; }
+    out.innerHTML = '<p class="g-ok">Revisando tu hoja…</p>';
+    try {
+      const st = await loadStore(m[1]); const n = buildProducts(st.prods).length;
+      if (!n) throw new Error('vacia');
+      const link = location.origin + location.pathname + '?h=' + m[1];
+      out.innerHTML = `<div class="g-ok">¡Listo! Encontramos ${n} productos. Tu enlace:<code>${esc(link)}</code>
+        <div class="g-row"><button class="cta" type="button" id="gCopy">Copiar enlace</button><a class="cta ghost" href="${esc(link)}" style="text-decoration:none">Abrir</a></div></div>`;
+      $('#gCopy').onclick = () => { navigator.clipboard?.writeText(link).then(() => toast('Enlace copiado')); };
+    } catch(e){
+      out.innerHTML = `<p class="g-err">${e.message === 'vacia' ? 'La hoja no tiene productos con nombre y precio.' : 'No pudimos leer la hoja. Revisa el paso 3: «Cualquier persona con el enlace» → «Lector». La pestaña debe llamarse <b>Productos</b>.'}</p>`;
+    }
+  };
+}
+
+/* ---------- Eventos ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,[data-close]'); if (!t){ if (e.target.id === 'veil') closeSheets(); return; }
+  const d = t.dataset;
+  if ('close' in d) return closeSheets();
+  if (d.cat){ filter.cat = d.cat; renderChips(); renderGrid(); return; }
+  if (d.open) return openDetail(d.open);
+  if (d.quick){ const p = byId(d.quick), k = p.units[0].k, key = p.id+':'+k; if (maxQty(p,k) < 1) return; cart[key] = 1; save(); renderGrid(); renderBar(true); toast(`Agregado: 1 ${plural(k,1)}`); return; }
+  if (d.unit){ detail.unit = d.unit; detail.qty = cart[detail.id+':'+d.unit] || 1; return renderDetail(); }
+  if (d.dq){ detail.qty += +d.dq; return renderDetail(); }
+  if ('addcart' in d){ cart[detail.id+':'+detail.unit] = detail.qty; clampCart(); closeSheets(); renderBar(true); toast('Agregado a su pedido'); return; }
+  if (d.remove){ delete cart[d.remove]; save(); closeSheets(); return; }
+  if (d.cq){ const [id,u] = d.k.split(':'), p = byId(id), q = cart[d.k] + (+d.cq); if (q < 1) delete cart[d.k]; else cart[d.k] = Math.min(q, maxQty(p,u)); save(); return renderCart(); }
+  if (d.ent){ order.entrega = d.ent; return renderCart(); }
+  if (d.step){ cartStep = d.step; renderCart(); $('#sheetCart .sh-body').scrollTop = 0; return; }
+  if (t.id === 'bar'){ cartStep = 'edit'; renderCart(); openSheet('sheetCart'); }
+});
+document.addEventListener('input', e => {
+  const id = e.target.id, v = e.target.value;
+  if (id === 'q'){ filter.q = v; renderGrid(); }
+  const map = {fNombre:'nombre', fDni:'dni', fCel:'cel', fCiudad:'ciudad', fAgencia:'agencia', fNota:'nota'};
+  if (map[id]) order[map[id]] = v;
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheets(); });
+
+/* ---------- Inicio ---------- */
+(async function init(){
+  if (!HOJA) return renderGuide();
+  try {
+    const st = await loadStore(HOJA);
+    S.cfg = st.cfg; S.P = buildProducts(st.prods);
+    S.cats = ['Todo', ...[...new Set(S.P.map(p => p.cat))]];
+    try { cart = JSON.parse(localStorage.getItem(KEY()) || '{}') || {}; } catch(e){ cart = {}; }
+    clampCart(); renderCatalog();
+  } catch(e){
+    $('#app').innerHTML = `<div class="g-wrap"><div class="g-step" style="margin-top:30px"><h3>No se pudo abrir el catálogo</h3><p>La hoja no está compartida o el enlace cambió. Si eres la tienda, revisa que la hoja diga «Cualquier persona con el enlace: Lector».</p><a class="cta" href="/" style="text-decoration:none">Crear un catálogo</a></div></div>`;
+  }
+})();
+</script>
+</body>
+</html>
