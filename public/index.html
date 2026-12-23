@@ -8,6 +8,15 @@
 <meta property="og:title" content="Tu catálogo mayorista gratis">
 <meta property="og:description" content="Tus productos desde una hoja de Google. El pedido llega escrito a tu WhatsApp.">
 <meta property="og:image" content="https://catalogo.devnyro.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Catálogo mayorista · Nyro">
+<meta property="og:locale" content="es_PE">
+<meta property="og:url" content="https://catalogo.devnyro.com/">
+<meta name="twitter:card" content="summary_large_image">
+<!-- URL canónica de la versión alojada por Nyro. En tu propia copia, cambia el dominio. -->
+<link rel="canonical" href="https://catalogo.devnyro.com/">
 <meta name="theme-color" content="#2b1470">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b1470'/%3E%3Crect x='16' y='22' width='32' height='26' rx='3' fill='%23ffc533'/%3E%3Cpath d='M16 30h32' stroke='%232b1470' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -295,7 +304,11 @@ button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:trans
 </style>
 </head>
 <body>
-<div class="app" id="app"><p class="loading">Cargando…</p></div>
+<div class="app" id="app"><div class="g-wrap"><p class="loading">Cargando…</p>
+  <noscript><h1>Catálogo mayorista gratis</h1>
+  <p>Plantilla gratis para importadoras y mayoristas: tus productos desde una hoja de Google, con precio por caja, media caja o docena y stock. El pedido llega escrito a tu WhatsApp. Necesita JavaScript para funcionar.</p>
+  <p><a href="https://wa.me/51978349180?text=Hola%20Nyro%2C%20vengo%20del%20cat%C3%A1logo%20mayorista.%20%C2%BFMe%20lo%20pueden%20dejar%20listo%20con%20mis%20productos%3F">¿Te lo dejamos listo? Escríbenos</a></p>
+  <p class="foot">Hecho por <a href="https://devnyro.com/?utm_source=catalogo-mayorista&amp;utm_medium=referral&amp;utm_campaign=hecho-por-nyro">Nyro</a>.</p></noscript></div></div>
 
 <button class="bar" id="bar" type="button" aria-label="Ver pedido">
   <span class="count num" id="barCount">0</span>
@@ -314,6 +327,8 @@ button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:trans
   Pestañas: «Productos» y «Tienda». Ver README.md y GUIA.md.
 */
 const NYRO_WA = '51978349180';               // WhatsApp de Nyro (solo en la guía)
+const NYRO_WA_TEXTO = 'Hola Nyro, vengo del catálogo mayorista. ¿Me lo pueden dejar listo con mis productos?';
+const NYRO_WEB = 'https://devnyro.com/?utm_source=catalogo-mayorista&utm_medium=referral&utm_campaign=hecho-por-nyro';
 const HOJA_EJEMPLO = '1tSxYdvaVrNHJZSLuy88AF8l3fThfyhyExP2_HND0RUE';                      // id de la hoja de ejemplo para el botón «Copiar» (se llena al publicar)
 const HOJA_FIJA = '';                         // si usas tu propia copia de esta página, pega aquí el id de tu hoja
 const $ = s => document.querySelector(s);
@@ -424,7 +439,7 @@ function renderCatalog(){
   </div>
   <main class="grid" id="grid" aria-live="polite"></main>
   <footer class="foot">${HOJA === 'ejemplo' ? '<b>Esto es un ejemplo</b> con productos inventados. El pedido abre WhatsApp hacia Nyro.<br>' : ''}
-    Hecho gratis con la <a href="/">plantilla de catálogo de Nyro</a>.</footer>`;
+    Hecho gratis con la <a href="/">plantilla de catálogo</a> · Hecho por <a href="${NYRO_WEB}" target="_blank" rel="noopener">Nyro</a>.</footer>`;
   const d = new Date(), f = d.toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long'});
   $('#todayTxt').textContent = f.charAt(0).toUpperCase() + f.slice(1);
   renderChips(); renderGrid(); renderBar();
@@ -608,9 +623,9 @@ function renderGuide(){
 
     <div class="g-help"><h3>¿No tienes tiempo?</h3>
       <p>Te lo dejamos listo con tus productos: S/ 295, una sola vez. Si quieres que además lo mantengamos: S/ 49 al mes, o S/ 119 al mes con productos nuevos y mejoras.</p>
-      <a class="cta" target="_blank" rel="noopener" href="https://wa.me/${NYRO_WA}?text=${encodeURIComponent('Hola, quiero que me armen mi catálogo mayorista.')}">Escribir a Nyro</a>
+      <a class="cta" target="_blank" rel="noopener" href="https://wa.me/${NYRO_WA}?text=${encodeURIComponent(NYRO_WA_TEXTO)}">¿Te lo dejamos listo? Escríbenos</a>
     </div>
-    <p class="foot">Plantilla abierta y gratis (licencia MIT), hecha por <b>Nyro</b>.</p>
+    <p class="foot">Plantilla abierta y gratis (licencia MIT). Hecho por <a href="${NYRO_WEB}" target="_blank" rel="noopener">Nyro</a>, estudio de software de Arequipa.</p>
   </div>`;
   const upd = () => {
     const pr = num($('#mP').value), sk = Math.max(0, Math.round(num($('#mS').value)));
