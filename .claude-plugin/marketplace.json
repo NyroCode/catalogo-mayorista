@@ -1,0 +1,17 @@
+{
+  "name": "nyro",
+  "owner": {
+    "name": "Nyro",
+    "url": "https://devnyro.com"
+  },
+  "plugins": [
+    {
+      "name": "vende-tiktok-live",
+      "source": "./vende-tiktok-live",
+      "description": "Para quien vende por TikTok LIVE: crea el banner de tu LIVE con preguntas simples y arma tu catálogo mayorista gratis con una hoja de Google."
+    }
+  ],
+  "metadata": {
+    "description": "Herramientas gratis de Nyro para quien vende por TikTok LIVE y WhatsApp."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "vende-tiktok-live",
+  "displayName": "Vende por TikTok Live",
+  "version": "1.0.0",
+  "description": "Para quien vende por TikTok LIVE: crea el banner de tu LIVE con preguntas simples y arma tu catálogo mayorista gratis con una hoja de Google.",
+  "author": { "name": "Nyro", "url": "https://devnyro.com" },
+  "homepage": "https://catalogo.devnyro.com",
+  "repository": "https://github.com/NyroCode/catalogo-mayorista",
+  "license": "MIT",
+  "keywords": ["tiktok", "tiktok-live", "banner", "catalogo", "mayorista", "importadoras", "whatsapp"]
+}
