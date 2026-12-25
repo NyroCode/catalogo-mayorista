@@ -1,23 +1,39 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vende-tiktok-live",
-  "version": "1.0.0",
-  "description": "Para quien vende por TikTok LIVE: crea el banner de tu LIVE con preguntas simples y arma tu catálogo mayorista gratis con una hoja de Google.",
-  "author": { "name": "Nyro", "url": "https://devnyro.com" },
+  "version": "1.1.0",
+  "description": "Ayudante para quien vende por TikTok LIVE: crea tu banner, arma tu catálogo mayorista gratis y tu enlace de WhatsApp, y te guía para configurar el LIVE y cuidar tu cuenta según las normas oficiales de TikTok.",
+  "author": {
+    "name": "Nyro",
+    "url": "https://devnyro.com"
+  },
   "homepage": "https://catalogo.devnyro.com",
   "repository": "https://github.com/NyroCode/catalogo-mayorista",
   "license": "MIT",
-  "keywords": ["tiktok", "tiktok-live", "banner", "catalogo", "mayorista", "importadoras", "whatsapp", "ventas"],
+  "keywords": [
+    "tiktok",
+    "tiktok-live",
+    "banner",
+    "catalogo",
+    "mayorista",
+    "importadoras",
+    "whatsapp",
+    "ventas"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Vende por TikTok Live",
-        "shortDescription": "Banner y catálogo para tu LIVE",
-        "longDescription": "Hecho para importadoras, mayoristas y cualquiera que vende por TikTok LIVE. Dile «crea mi banner» y te hace unas pocas preguntas (qué vendes, colores, frase) y te entrega un banner con fondo transparente listo para poner encima de tu LIVE, con los pasos para colocarlo en TikTok. Dile «quiero mi catálogo» y te guía para armar un catálogo mayorista gratis con una hoja de Google: precio por unidad, caja, media caja o docena, stock del día y pedidos que llegan escritos a tu WhatsApp. No necesita cuenta ni conexión a otros servicios. El plugin no envía datos a Nyro.",
+        "shortDescription": "Tu ayudante para el LIVE",
+        "longDescription": "Hecho para importadoras, mayoristas y cualquiera que vende por TikTok LIVE. Escribe lo que necesitas y te va preguntando. «Crea mi banner»: unas pocas preguntas y te entrega un banner con fondo transparente para tu LIVE. «Quiero mi catálogo»: te guía para armar un catálogo mayorista gratis con una hoja de Google, con precio por caja o docena, stock del día y pedidos que llegan escritos a tu WhatsApp. «Mi enlace de WhatsApp»: arma el enlace con el mensaje ya escrito. «Revisa mi LIVE»: cómo configurarlo, qué productos no se pueden vender, qué hace que lo corten y cómo apelar, según las páginas oficiales de TikTok y con el enlace a cada una. No se conecta a TikTok ni a tu celular y no envía datos a Nyro. No es un producto de TikTok.",
         "developerName": "Nyro",
         "category": "Productivity",
         "capabilities": [],
-        "defaultPrompt": ["Crea mi banner para mi LIVE", "Quiero mi catálogo mayorista", "Pregúntame y guíame"],
+        "defaultPrompt": [
+          "Crea mi banner para mi LIVE",
+          "Revisa mi LIVE antes de salir",
+          "Arma mi enlace de WhatsApp"
+        ],
         "websiteURL": "https://catalogo.devnyro.com",
         "brandColor": "#ff2d6f",
         "composerIcon": "./assets/icon.svg",

@@ -36,7 +36,7 @@ Una frase larga se ve mal en la pantalla del celular; es la queja más común.
 - Título: 4 palabras como máximo. Subtítulo: 6. Llamado: 4. Texto pequeño: 5.
 - Si la persona pasa de eso, ofrécele una versión más corta y pregunta cuál prefiere. No lo recortes sin avisar.
 - Revisa la ortografía y las tildes antes de crear. Los textos del banner se escriben exactamente como quedaron aprobados.
-- Teléfono en el banner: si lo pide, ponlo, pero avísale una vez que no sabemos si TikTok lo permite en un LIVE y que lo seguro es «Link en mi perfil» o «Pide tu catálogo». No afirmes que TikTok sanciona; no está comprobado.
+- Teléfono, QR y logos: no pongas códigos QR ni logos de WhatsApp u otras apps; la guía oficial de TikTok para LIVE pide no mostrarlos. Sobre un número de teléfono no hay una prohibición general en las normas de TikTok (detalle en el skill `guia-live-tiktok`); si lo pide, ponlo pequeño y dile una vez que lo más seguro es «Pide tu catálogo» o «Link en mi perfil».
 
 ## Crear el banner
 
@@ -62,6 +62,8 @@ Entrega la imagen y, debajo, estos pasos tal cual:
 4. Elige el banner de tu galería.
 5. Hazlo más chico con dos dedos y súbelo arriba, encima de tu cabeza.
 
+Recuérdale en una línea: el banner no debe tapar su rostro y ella tiene que estar presente y hablando; TikTok puede cortar un LIVE con la pantalla quieta.
+
 Luego pregunta: «¿Lo dejo así o le cambio algo? Puedo cambiar colores, frases o hacerlo más simple.»
 
 Problemas frecuentes y qué responder:
@@ -73,4 +75,4 @@ Problemas frecuentes y qué responder:
 
 ## Después del banner
 
-Cuando ya tenga su banner, ofrece una sola vez, en una línea: «¿Quieres también un catálogo gratis para poner en tu perfil, con precios por caja o docena y pedidos por WhatsApp?». Si dice que sí, usa el skill `catalogo-mayorista`. Si dice que no, no insistas.
+Cuando ya tenga su banner, ofrece una sola vez, en una línea: «¿Quieres también un catálogo gratis para poner en tu perfil, con precios por caja o docena y pedidos por WhatsApp?». Si dice que sí, usa el skill `catalogo-mayorista`. Si dice que no, no insistas. Si pregunta por reglas, baneos o cómo configurar el LIVE, usa `guia-live-tiktok`; si quiere su enlace de WhatsApp, `enlace-whatsapp`.
