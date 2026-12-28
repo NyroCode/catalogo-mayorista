@@ -1,4 +1,4 @@
-# Plantilla abierta de catálogo mayorista (solo archivos estáticos).
+# Tienda virtual gratis para cualquier negocio (solo archivos estáticos).
 # Versión alojada por Nyro en catalogo.devnyro.com. Para desplegar define CLOUDFLARE_ACCOUNT_ID.
 # Además del Custom Domain hace falta la ruta `catalogo.devnyro.com/*` sin Worker (comodín *.devnyro.com de Nyro Caja).
 name = "catalogo-mayorista"

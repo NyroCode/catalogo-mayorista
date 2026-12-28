@@ -1,33 +1,23 @@
-# Tu catálogo mayorista gratis, en 5 pasos
+# Tu tienda virtual gratis, en 4 pasos
 
-Para importadoras y mayoristas que venden por TikTok, LIVE y WhatsApp. Tus clientes ven foto, precio por unidad, por caja, media caja o docena, y cuántas cajas hay. El pedido te llega escrito a tu WhatsApp, con los datos para el envío. Todo se maneja desde una hoja de Google, desde el celular.
+Para cualquier negocio: ropa, comida, verduras, importadora o lo que vendas. Tus productos salen de una hoja de Google que manejas desde el celular y el pedido te llega escrito a tu WhatsApp.
 
 Hazlo en https://catalogo.devnyro.com (la página te guía).
 
-1. **Copia la hoja de ejemplo.** Botón «Copiar la hoja de ejemplo» en la página. Necesitas una cuenta de Google (Gmail).
-2. **Pon tus productos** en la pestaña *Productos*: una fila por producto. Solo son obligatorios `nombre` y `precio_unidad`.
-   - `piezas_caja`: cuántas trae la caja. `piezas_media_caja`: si vendes media caja. `vende_docena`: si o no.
-   - `stock_cajas`: cuántas cajas hay hoy. 0 = agotado. Vacío = no se muestra el stock.
-   - `foto`: sube la foto a Google Drive → Compartir → «Cualquier persona con el enlace» → pega ese enlace.
-   - En la pestaña *Tienda*: nombre, tus WhatsApp separados por coma (los pedidos se reparten entre ellos), dirección y color.
-3. **Comparte la hoja:** Compartir → Acceso general → «Cualquier persona con el enlace» → Lector. Nadie puede cambiarla sin tu permiso.
-4. **Pega el enlace de tu hoja** en la página (paso 4). Te da tu enlace: `https://catalogo.devnyro.com/?h=…`.
-5. **Ponlo en tu bio de TikTok, tu Canal de WhatsApp y en cada LIVE.** Cuando cambies un precio o el stock en la hoja, la página cambia sola.
+1. **Copia la hoja.** Botón «Copiar la hoja». Necesitas una cuenta de Gmail.
+2. **Pon tus productos** en la pestaña *Productos*, una fila por producto. Solo son obligatorios `nombre` y `precio`. En la pestaña *Tienda* pon el nombre de tu negocio y tu WhatsApp.
+   - `se_vende_por`: kg, plato, par, saco. Vacío es por unidad.
+   - `opciones`: tallas, colores o sabores separados por coma.
+   - `foto`: el enlace de tu foto en Google Drive, compartida con «Cualquier persona con el enlace». También sirve un emoji.
+   - `stock`: cuánto te queda. 0 = agotado. Vacío = no se muestra.
+   - Por mayor: `piezas_caja`, `piezas_media_caja` y `vende_docena`. El precio va por unidad y el stock en cajas.
+3. **Comparte la hoja:** Compartir → Acceso general → «Cualquier persona con el enlace» → Lector.
+4. **Pega el enlace de tu hoja** en la página. Te da el enlace de tu tienda: `https://catalogo.devnyro.com/?h=…`. Ponlo en tu bio, tus estados y tus lives.
 
-## Todos los días: cambiar precios y stock
+## Todos los días
 
-No entras a ninguna página ni vuelves a pegar nada. Todo se cambia en tu hoja, desde la app **Google Sheets** del celular, y en segundos se ve en tu página. Tu enlace no cambia nunca.
+Cambia el precio o el stock en tu hoja, desde la app **Google Sheets**. Tu tienda se actualiza y tu enlace no cambia. Para esconder un producto, escribe `si` en `oculto`. Si un cliente ya tenía la página abierta, ve el cambio cuando la recarga.
 
-- **Cambiar un precio:** toca la celda de `precio_unidad`, escribe el nuevo y toca ✓.
-- **Se agotó:** pon `0` en `stock_cajas`. Sale «Agotado» y nadie lo puede pedir.
-- **Llegó mercadería:** cambia el número de `stock_cajas`.
-- **Producto nuevo:** agrega una fila al final.
-- **Esconder un producto sin borrarlo:** escribe `si` en la columna `oculto`.
+**Importante:** quien tenga el enlace puede ver tu hoja, aunque no cambiarla. No pongas ahí tus costos ni datos privados. No cambies los nombres de las columnas ni de las pestañas *Productos* y *Tienda*.
 
-Si un cliente ya tenía la página abierta, ve el cambio cuando vuelve a ella o la recarga.
-
-**Importante:** quien tenga el enlace puede ver tu hoja (no cambiarla). No pongas ahí tus costos ni datos privados.
-
-No cambies los nombres de las columnas ni de las pestañas *Productos* y *Tienda*.
-
-¿No tienes tiempo? Nyro te lo deja listo con tus productos por S/ 295, una sola vez. Si quieres que además lo mantengamos: S/ 49 al mes, o S/ 119 al mes con productos nuevos y mejoras. WhatsApp 978 349 180.
+¿Quieres tu propio dominio? Escribe a Nyro y lo coordinamos: WhatsApp 978 349 180.

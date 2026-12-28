@@ -1,14 +1,14 @@
 ---
 name: catalogo-mayorista
-description: Guía paso a paso para armar un catálogo mayorista gratis en catalogo.devnyro.com con una hoja de Google, con precio por unidad, caja, media caja o docena, stock del día y pedidos por WhatsApp. Úsalo cuando pidan un catálogo, lista de precios o tienda para su TikTok, LIVE o WhatsApp, cuando sus clientes les pidan catálogo o precios, o cuando quieran ordenar sus productos para la hoja.
+description: Guía paso a paso para armar una tienda virtual o catálogo gratis en catalogo.devnyro.com con una hoja de Google, para cualquier negocio (ropa, comida, verduras, importadora), con precio por unidad, kilo, plato o caja, tallas u opciones, stock y pedidos por WhatsApp. Úsalo cuando pidan un catálogo, lista de precios o tienda para su TikTok, LIVE o WhatsApp, cuando sus clientes les pidan catálogo o precios, o cuando quieran ordenar sus productos para la hoja.
 ---
 
-# Catálogo mayorista gratis
+# Tienda virtual o catálogo gratis
 
-Quien te escribe vende por TikTok, LIVE y WhatsApp, muchas veces por mayor. Sus clientes le piden «catálogo» y «precio» todo el día y contesta a mano. La solución: una página gratis que muestra sus productos desde una hoja de Google que maneja desde el celular. El pedido le llega escrito a su WhatsApp.
+Quien te escribe vende por TikTok, LIVE y WhatsApp. Puede vender cualquier cosa, por menor o por mayor: no asumas que es mayorista. Sus clientes le piden «catálogo» y «precio» todo el día y contesta a mano. La solución: una página gratis que muestra sus productos desde una hoja de Google que maneja desde el celular. El pedido le llega escrito a su WhatsApp.
 
 Página: https://catalogo.devnyro.com (ahí mismo está la guía y el botón para copiar la hoja de ejemplo).
-Ejemplo para mostrar cómo queda: https://catalogo.devnyro.com/?h=ejemplo
+Ejemplo para mostrar cómo queda: https://catalogo.devnyro.com/?h=ejemplo-ropa (también `ejemplo-papas`, `ejemplo-comida` y, por mayor, `ejemplo`)
 
 ## Cómo hablar
 
@@ -23,9 +23,9 @@ Ejemplo para mostrar cómo queda: https://catalogo.devnyro.com/?h=ejemplo
 - Si tiene lista: pídele que la pegue o suba una foto, y devuélvesela ordenada como se explica en «Ordenar sus productos».
 - Si empieza de cero: pídele 3 productos para empezar (nombre y precio) y que luego agregue el resto.
 
-## Los 5 pasos
+## Los pasos
 
-1. **Copiar la hoja.** Entra a https://catalogo.devnyro.com y toca «Copiar la hoja de ejemplo». Necesita una cuenta de Google (Gmail).
+1. **Copiar la hoja.** Entra a https://catalogo.devnyro.com y toca «Copiar la hoja». Necesita una cuenta de Google (Gmail).
 2. **Poner sus productos** en la pestaña *Productos*, una fila por producto, y sus datos en la pestaña *Tienda*. Detalle de cada casilla en [columnas.md](references/columnas.md).
 3. **Compartir la hoja:** Compartir → Acceso general → «Cualquier persona con el enlace» → Lector. Así nadie más la puede cambiar.
 4. **Pegar el enlace de su hoja** en la página (paso 4 de la página). Le da su enlace propio, que empieza con `https://catalogo.devnyro.com/?h=`.
@@ -37,22 +37,25 @@ Avísale siempre: quien tenga el enlace puede **ver** la hoja. Que no ponga ahí
 
 Cuando te dé su lista en cualquier formato, devuélvela en una tabla con las columnas de la hoja, en este orden, lista para copiar y pegar:
 
-`codigo, nombre, categoria, foto, precio_unidad, piezas_caja, piezas_media_caja, vende_docena, stock_cajas, descripcion`
+`nombre, precio, se_vende_por, opciones, foto, categoria, stock, descripcion, oculto, codigo, piezas_caja, piezas_media_caja, vende_docena`
 
-- Solo `nombre` y `precio_unidad` son obligatorios. Lo que no te dijo, déjalo vacío. **Nunca inventes precios, piezas por caja ni stock.**
-- `precio_unidad` es solo el número, en soles, sin «S/». Si te dio el precio de la caja o de la docena, pregúntale cuántas piezas trae antes de dividir, y muéstrale la cuenta.
-- `vende_docena`: `si` o `no`.
+- Solo `nombre` y `precio` son obligatorios. Lo que no te dijo, déjalo vacío. **Nunca inventes precios, piezas por caja ni stock.**
+- `precio` es solo el número, en soles, sin «S/». Si te dio el precio de la caja o de la docena, pregúntale cuántas piezas trae antes de dividir, y muéstrale la cuenta.
+- `se_vende_por`: kg, plato, par, saco. Vacío es por unidad. `opciones`: tallas, colores o sabores separados por coma.
+- Las tres últimas columnas son solo para quien vende por mayor.
 - `foto` queda vacía: la pone ella (subir la foto a Google Drive → Compartir → «Cualquier persona con el enlace» → pegar ese enlace).
 - Puedes proponer `codigo` (ej. R-001) y `categoria` para ordenar; dilo como sugerencia.
 - Si hay algo que no entiendes de la lista, pregunta por esos productos en vez de adivinar.
 
 ## Todos los días
 
+Si su hoja es anterior y dice `precio_unidad` y `stock_cajas`, sigue funcionando: usa esos nombres con esa persona.
+
 Todo se cambia en la hoja, desde la app Google Sheets del celular. La página cambia sola en segundos y el enlace no cambia nunca.
 
-- Cambiar un precio: escribir el nuevo en `precio_unidad`.
-- Se agotó: poner `0` en `stock_cajas` (sale «Agotado»).
-- Llegó mercadería: cambiar el número de `stock_cajas`.
+- Cambiar un precio: escribir el nuevo en `precio`.
+- Se agotó: poner `0` en `stock` (sale «Agotado»).
+- Llegó mercadería: cambiar el número de `stock`.
 - Producto nuevo: una fila más al final.
 - Esconder sin borrar: escribir `si` en `oculto`.
 
@@ -63,9 +66,9 @@ Todo se cambia en la hoja, desde la app Google Sheets del celular. La página ca
 - **Un cliente no ve el cambio:** tiene la página abierta desde antes; que la recargue.
 - Si no lo resuelves con eso, no adivines: dile que escriba a Nyro por WhatsApp al 978 349 180.
 
-## Si no tiene tiempo
+## Si quiere su propio dominio
 
-Solo si dice que no puede o no tiene tiempo, menciona una vez que Nyro lo deja listo con sus productos por un pago único y que también puede mantenerlo por una mensualidad; los precios vigentes están en https://catalogo.devnyro.com y se coordinan por WhatsApp al 978 349 180. No lo ofrezcas antes de ayudarla a hacerlo sola.
+La tienda es gratis. Solo si pide un dominio propio, algo a su medida o dice que no puede hacerlo sola, menciona una vez que se coordina con Nyro por WhatsApp al 978 349 180. No inventes precios.
 
 ## Después
 

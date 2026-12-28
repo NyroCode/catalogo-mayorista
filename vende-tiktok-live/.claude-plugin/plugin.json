@@ -1,8 +1,8 @@
 {
   "name": "vende-tiktok-live",
   "displayName": "Vende por TikTok Live",
-  "version": "1.1.0",
-  "description": "Ayudante para quien vende por TikTok LIVE: crea tu banner, arma tu catálogo mayorista gratis y tu enlace de WhatsApp, y te guía para configurar el LIVE y cuidar tu cuenta según las normas oficiales de TikTok.",
+  "version": "1.2.0",
+  "description": "Ayudante para quien vende por TikTok LIVE: crea tu banner, arma tu tienda virtual gratis y tu enlace de WhatsApp, y te guía para configurar el LIVE y cuidar tu cuenta según las normas oficiales de TikTok.",
   "author": {
     "name": "Nyro",
     "url": "https://devnyro.com"

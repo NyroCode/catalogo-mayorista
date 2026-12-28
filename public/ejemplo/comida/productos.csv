@@ -1,0 +1,9 @@
+nombre,categoria,foto,precio,se_vende_por,opciones,descripcion
+Pollo a la brasa,Platos,🍗,68,,"Con ensalada, Sin ensalada",Pollo entero con papas.
+Hamburguesa de la casa,Platos,🍔,16,,"Clásica, Con queso, Doble carne",Con papas al hilo.
+Tallarín saltado,Platos,🍝,18,plato,,
+Ensalada fresca,Platos,🥗,14,plato,,
+Torta de chocolate,Postres,🍰,9,porción,,
+Picarones,Postres,🍩,10,porción,,
+Jugo de fruta,Bebidas,🧃,8,vaso,"Papaya, Piña, Surtido",
+Café,Bebidas,☕,6,taza,,

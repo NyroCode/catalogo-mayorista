@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vende-tiktok-live",
-  "version": "1.1.0",
-  "description": "Ayudante para quien vende por TikTok LIVE: crea tu banner, arma tu catálogo mayorista gratis y tu enlace de WhatsApp, y te guía para configurar el LIVE y cuidar tu cuenta según las normas oficiales de TikTok.",
+  "version": "1.2.0",
+  "description": "Ayudante para quien vende por TikTok LIVE: crea tu banner, arma tu tienda virtual gratis y tu enlace de WhatsApp, y te guía para configurar el LIVE y cuidar tu cuenta según las normas oficiales de TikTok.",
   "author": {
     "name": "Nyro",
     "url": "https://devnyro.com"
@@ -25,7 +25,7 @@
       "interface": {
         "displayName": "Vende por TikTok Live",
         "shortDescription": "Tu ayudante para el LIVE",
-        "longDescription": "Hecho para importadoras, mayoristas y cualquiera que vende por TikTok LIVE. Escribe lo que necesitas y te va preguntando. «Crea mi banner»: unas pocas preguntas y te entrega un banner con fondo transparente para tu LIVE. «Quiero mi catálogo»: te guía para armar un catálogo mayorista gratis con una hoja de Google, con precio por caja o docena, stock del día y pedidos que llegan escritos a tu WhatsApp. «Mi enlace de WhatsApp»: arma el enlace con el mensaje ya escrito. «Revisa mi LIVE»: cómo configurarlo, qué productos no se pueden vender, qué hace que lo corten y cómo apelar, según las páginas oficiales de TikTok y con el enlace a cada una. No se conecta a TikTok ni a tu celular y no envía datos a Nyro. No es un producto de TikTok.",
+        "longDescription": "Hecho para importadoras, mayoristas y cualquiera que vende por TikTok LIVE. Escribe lo que necesitas y te va preguntando. «Crea mi banner»: unas pocas preguntas y te entrega un banner con fondo transparente para tu LIVE. «Quiero mi catálogo»: te guía para armar un tienda virtual gratis con una hoja de Google, para cualquier negocio, por unidad, kilo o caja, con stock del día y pedidos que llegan escritos a tu WhatsApp. «Mi enlace de WhatsApp»: arma el enlace con el mensaje ya escrito. «Revisa mi LIVE»: cómo configurarlo, qué productos no se pueden vender, qué hace que lo corten y cómo apelar, según las páginas oficiales de TikTok y con el enlace a cada una. No se conecta a TikTok ni a tu celular y no envía datos a Nyro. No es un producto de TikTok.",
         "developerName": "Nyro",
         "category": "Productivity",
         "capabilities": [],

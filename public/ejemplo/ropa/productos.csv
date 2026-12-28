@@ -1,0 +1,9 @@
+codigo,nombre,categoria,foto,precio,se_vende_por,opciones,stock,descripcion
+P-01,Polo básico de algodón,Polos,👕,25,,"S, M, L, XL",18,Algodón suave. Color blanco o negro: dilo en la nota.
+J-02,Jean clásico,Pantalones,👖,79,,"28, 30, 32, 34",9,Corte recto.
+V-03,Vestido de verano,Vestidos,👗,65,,"S, M, L",2,Tela fresca.
+Z-04,Zapatillas urbanas,Calzado,👟,99,par,"38, 39, 40, 41, 42",7,
+G-05,Gorra bordada,Accesorios,🧢,30,,,14,Ajustable.
+M-06,Medias deportivas,Accesorios,🧦,8,par,,40,
+C-07,Casaca impermeable,Abrigo,🧥,120,,"M, L",0,Llega nuevo lote.
+B-08,Bolso de tela,Accesorios,👜,35,,,6,
