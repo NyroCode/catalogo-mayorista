@@ -5,7 +5,7 @@ Plugin gratis de Nyro para ChatGPT y Claude, pensado para importadoras, mayorist
 ## Qué hace
 
 - **Crea mi banner.** Te pregunta qué vendes, dos colores y cuatro frases cortas, y te entrega un banner con fondo transparente para poner encima de tu LIVE. Después te explica cómo colocarlo en TikTok (Efectos → Green Screen Sticker).
-- **Quiero mi catálogo.** Te guía para armar tu tienda virtual gratis en <https://catalogo.devnyro.com>: subes tu Excel o pegas tu lista, con precio por unidad, kilo, plato o caja, tallas u opciones, stock y pedidos que llegan escritos a tu WhatsApp. Si le pegas tu lista de productos, te la devuelve ordenada para copiarla en la hoja.
+- **Quiero mi catálogo.** Te guía para armar tu tienda virtual gratis en <https://catalogo.devnyro.com>: subes tu Excel o pegas tu lista, con precio por unidad, kilo, plato o caja, tallas u opciones, stock y pedidos que llegan escritos a tu WhatsApp. Si le pegas tu lista de productos, te la devuelve ordenada para copiarla en la página.
 - **Mi enlace de WhatsApp.** Te pide tu número y el mensaje, y arma el enlace `wa.me` para que te escriban directo.
 - **Revisa mi LIVE.** Cómo configurarlo, qué productos no se pueden vender, qué hace que lo corten y cómo apelar. Solo repite lo que dicen las páginas oficiales de TikTok (revisadas el 25-dic-2026) y da el enlace de cada una.
 
