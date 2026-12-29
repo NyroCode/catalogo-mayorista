@@ -67,7 +67,7 @@ async comprar(){
   ok(/wa\.me\/51987654321\?/.test(m) && /Total: S\/ 625\.00/.test(m) && /Lo recojo/.test(m) && /Nota: Rojo/.test(m) && /Polo \(M\)/.test(m), 'WhatsApp con el pedido', m); await p.goBack(); await p.waitForSelector('#bar.on'); await carrito(p); await p.click('[data-cq="-1"] >> nth=1'); ok(await p.locator('.line').count() === 1, 'quitar del pedido');
   /* 60 productos */
   const g = await tienda(Array.from({length:60},(_,i) => ({nombre:`Producto surtido importado número ${i+1}`,codigo:'IMP-'+(1000+i),precio:12.5,piezas_caja:48}))); await p.goto(`${B}/${g.slug}`); await p.waitForSelector('.card'); await p.evaluate(() => document.querySelectorAll('.add').forEach((b,i) => { const k = [...document.querySelectorAll('.add:not(.incart)')][0]; k?.click(); })); await carrito(p); await p.fill('#fNombre','Ana'); await p.click('[data-ent=recojo]'); await p.click('[data-step=send]'); await p.click('#waLink'); await p.waitForURL(/wa\.me/); const l = p.wa.at(-1); ok(l.length < 4500 && (decodeURIComponent(l).match(/IMP-/g)||[]).length === 60, '60 productos: enlace de '+l.length+' letras');
-  const no = await p.goto(`${B}/zz-no-existe-${Date.now()}`); ok(no.status() === 404 && /no está abierta/.test(await T(p,'#app')), 'tienda que no existe');
+  const no = await p.goto(`${B}/zz-no-existe-${Date.now()}`); ok(no.status() === 404 && await espera(() => T(p,'#app').then(x => /no está abierta/.test(x))) >= 0, 'tienda que no existe');
   const v = await tienda([{nombre:'a',precio:1}]); await v.cambia([{t:'borrar', id:v.ids[0]}]); await p.goto(`${B}/${v.slug}`); ok(/todavía no puso sus productos/.test(await T(p,'#grid')), 'tienda vacía');
 },
 async envivo(){
